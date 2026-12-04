@@ -1,9 +1,11 @@
 # ADR-006: Desktop Playback Engine
 
-- **Status:** Draft (docs-only; no engine selected — selection requires the
-  evaluation prototype described below per spec §2.2 and §14.1)
+- **Status:** Accepted — **libVLC via vlcj** (owner decision 2026-12-04;
+  prototype gates G1–G3 retained as implementation validation steps, not
+  selection gates)
 - **Date:** 2026-11-25
-- **Deciders:** my-tube-bot (draft), owner (review/decision pending)
+- **Deciders:** my-tube-bot (draft), owner (decision: libVLC via vlcj,
+  2026-12-04)
 
 ## Context
 
@@ -65,14 +67,21 @@ chunk source for each serious candidate (expected: vlcj, libmpv, GStreamer):
 - **G5 Packaging & license:** measure added app size per platform and record
   license obligations of the chosen native libs.
 
-## Decision (proposed shape, not yet made)
+## Decision (MADE — owner, 2026-12-04)
 
-Select the engine that passes G1–G3 on both OSes with the best G4/G5 trade-
-off; expected ranking before testing is libmpv ≈ vlcj > GStreamer > others,
-but the decision is explicitly deferred to prototype results. Whatever is
-chosen implements the existing `PlaybackEngine` port as a desktop-specific
-adapter; Android keeps Media3. A follow-up ADR or an update of this one will
-record the decision with prototype evidence.
+**libVLC via vlcj** is selected as the desktop playback engine, by direct
+owner decision rather than prototype ranking. Implications:
+
+- The desktop implementation of the `PlaybackEngine` port targets vlcj/libVLC
+  (Android keeps Media3).
+- Gates **G1–G3 are retained as early validation steps of the #40
+  implementation**, not as selection gates: encrypted-stream playback (G1),
+  seeking in custom-piped media (G2 — the known main risk for vlcj), and
+  format coverage on Linux+Windows (G3). If vlcj fails a gate irrecoverably,
+  the fallback candidates remain libmpv (`stream_cb`) then GStreamer, and this
+  ADR is reopened rather than silently switched.
+- G4/G5 (background/controls, packaging size & LGPL obligations) are recorded
+  as consequences to handle during implementation.
 
 ## Consequences
 

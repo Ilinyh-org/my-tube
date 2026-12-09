@@ -1,8 +1,8 @@
 # ADR-009: Library Access File Format
 
-- **Status:** Draft (owner-approved draft-first; spec §7, §14.1 item 6)
-- **Date:** 2026-12-07
-- **Deciders:** my-tube-bot (draft), owner (review pending)
+- **Status:** Accepted (owner review 2026-12-09; decisions: optional plaintext label, ".mtaccess" extension, v2 reserved fields pre-declared)
+- **Date:** 2026-12-07 (draft), 2026-12-09 (accepted)
+- **Deciders:** my-tube-bot (draft), owner (review 2026-12-09)
 - **Relates to:** ADR-005 (key hierarchy / MEK wrap), ADR-008 (sync object model), issue #42
 
 ## Context
@@ -110,10 +110,9 @@ registered.
 - **Signed file:** no signing key exists that both sides hold (no accounts);
   signing adds nothing an attacker cannot strip — rejected for v1.
 
-## Open questions for review
+## Resolutions (owner review 2026-12-09)
 
-1. Is a plaintext optional label acceptable, or should the label be dropped
-   entirely in v1?
-2. Conventional extension ".mtaccess" — keep?
-3. v2 redirect-object idea (endpoint moves) — worth pre-declaring reserved
-   fields now?
+1. Plaintext optional label — **accepted as drafted** (decision 6a).
+2. Conventional extension ".mtaccess" — **kept as drafted** (decision 7a).
+3. v2 redirect-object — reserved fields **pre-declared now** as drafted
+   (decision 8a).
